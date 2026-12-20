@@ -2,9 +2,13 @@
 
 # EasyCut
 
-录屏做完了，却还要手动找画面、对字幕、剪口误、配人声，最后导出时又发现音画不同步？
+**把录屏和旁白剪成带字幕的教程视频。** EasyCut 会对齐讲解与画面，保留时间线，导出 MP4、ASS 和 SRT。已有录音时可以直接使用，也可以先只做剪辑和字幕。
 
-EasyCut 只需要一句话：它会把原始录屏、字幕和声音整理成一条可以直接发布的视频，自动处理字幕时序、配音同步、段首噪音、语速差异和导出检查。
+**Edit screen recordings with synchronized subtitles and voiceover.** Give the Codex skill a recording and optional narration. It produces an MP4, subtitle files and an editable timeline. Basic editing requires Python and FFmpeg. Recorded speech alignment also uses Whisper.
+
+> Turn this screen recording into a tutorial. Match each caption to the action on screen, keep my narration and export the MP4 and a separate SRT file. Flag any segments that drift out of sync.
+
+[Skill instructions](SKILL.md) · [输出文件 / Output files](#输出文件)
 
 ## 一分钟开始
 
