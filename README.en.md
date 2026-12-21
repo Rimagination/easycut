@@ -1,3 +1,5 @@
+<div align="center">
+
 ![EasyCut tutorial video editing](assets/easycut-home-banner.jpg)
 
 # EasyCut
@@ -7,6 +9,8 @@
 **Turn screen recordings and narration into subtitled tutorials.** EasyCut matches speech and captions to the actions on screen, preserves an editable timeline, and exports MP4, ASS and SRT. You can start with captions alone.
 
 [Quick start](#quick-start) · [Example prompts](#example-prompts) · [Output files](#output-files) · [Skill instructions](SKILL.md)
+
+</div>
 
 ## Quick start
 
