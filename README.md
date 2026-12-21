@@ -2,13 +2,11 @@
 
 # EasyCut
 
+**简体中文** · [English](./README.en.md)
+
 **把录屏和旁白剪成带字幕的教程视频。** EasyCut 会对齐讲解与画面，保留时间线，导出 MP4、ASS 和 SRT。已有录音时可以直接使用，也可以先只做剪辑和字幕。
 
-**Edit screen recordings with synchronized subtitles and voiceover.** Give the Codex skill a recording and optional narration. It produces an MP4, subtitle files and an editable timeline. Basic editing requires Python and FFmpeg. Recorded speech alignment also uses Whisper.
-
-> Turn this screen recording into a tutorial. Match each caption to the action on screen, keep my narration and export the MP4 and a separate SRT file. Flag any segments that drift out of sync.
-
-[Skill instructions](SKILL.md) · [输出文件 / Output files](#输出文件)
+[一分钟开始](#一分钟开始) · [按任务选提示词](#按任务选提示词) · [输出文件](#输出文件) · [技能说明](SKILL.md)
 
 ## 一分钟开始
 
@@ -21,7 +19,19 @@
 https://github.com/Rimagination/easycut
 ```
 
-基础流程需要 Python 和 ffmpeg；录音对齐需要 Whisper；声音克隆可以接入本地 Qwen3-TTS。没有本地 TTS 模型时，也可以先做字幕、剪辑和真人录音对齐。
+基础剪辑需要 Python 和 FFmpeg。对齐真人录音还需要 Whisper。想用自己的声音合成旁白时，先准备好授权使用的参考音频和本地 Qwen3-TTS 模型。
+
+### 先检查一小段录屏
+
+附上一段短录屏，先让 Agent 核对节奏。
+
+```text
+检查这段录屏，按画面变化列出操作和相应时间点。给每段配一句字幕，先让我核对，不要渲染成片。
+```
+
+对照原片检查字幕起点。比如点开菜单时，对应的字幕应落在菜单出现的位置。确认后再做整段配音。
+
+## 按任务选提示词
 
 ### 案例一：给录屏加字幕和配音
 
@@ -51,20 +61,6 @@ EasyCut 会保留已经读过的字幕，只生成缺失部分。每段语音先
 
 EasyCut 会生成独立 WAV 和 MP3，不会重新生成整段视频的旁白。
 
-## EasyCut 会处理什么？
-
-- 检查视频时长、分辨率、帧率、原始音频和关键画面
-- 根据画面和字幕建立 `timeline.json`
-- 对齐真人录音，识别重复、口误、停顿和重录片段
-- 调用 `qwen-voiceover` 生成本地 Qwen 克隆音色
-- 只处理未配音字幕，保留用户手打台词和准确的字幕起点
-- 清理每段 TTS 的段首伪噪音，再进行拼接和音画同步
-- 按句调整语速，必要时只调整字幕终点，不移动准确起点
-- 增强人声、降噪、统一最终混音响度
-- 添加箭头、框选和重点说明等 callout
-- 导出 ASS、UTF-8 BOM SRT、GB18030 SRT 和最终 MP4
-- 用 `ffprobe`、音量检测和关键帧抽查完成最终 QA
-
 ## 输出文件
 
 典型项目会保留这些中间结果，方便继续编辑：
@@ -82,6 +78,20 @@ EasyCut 会生成独立 WAV 和 MP3，不会重新生成整段视频的旁白。
 ## 依赖与边界
 
 EasyCut 负责视频理解、字幕、音画同步、音频清理、callout、渲染和 QA。Qwen 语音生成由配套的 `qwen-voiceover` skill 负责。推荐使用本地 Qwen3-TTS 0.6B；模型下载时可以使用 ModelScope 国内镜像，正式推理使用本地文件，避免制作过程中临时下载模型。
+
+## EasyCut 会处理什么？
+
+- 检查视频时长、分辨率、帧率、原始音频和关键画面
+- 根据画面和字幕建立 `timeline.json`
+- 对齐真人录音，识别重复、口误、停顿和重录片段
+- 调用 `qwen-voiceover` 生成本地 Qwen 克隆音色
+- 只处理未配音字幕，保留用户手打台词和准确的字幕起点
+- 清理每段 TTS 的段首伪噪音，再进行拼接和音画同步
+- 按句调整语速，必要时只调整字幕终点，不移动准确起点
+- 增强人声、降噪、统一最终混音响度
+- 添加箭头、框选和重点说明等 callout
+- 导出 ASS、UTF-8 BOM SRT、GB18030 SRT 和最终 MP4
+- 用 `ffprobe`、音量检测和关键帧抽查完成最终 QA
 
 ## 许可
 
